@@ -8,7 +8,8 @@ and a skill that tells the agent how to use it.
 
 ## Use it
 
-Install the plugin from your agent's marketplace, or add this repository as one; the
+Install the plugin from the `jevlin` marketplace (`claude plugin marketplace add
+jevlinai/jevlin-go`, then `/plugin install jevlin-supersearch@jevlin`); the
 [install guide](https://github.com/jevlinai/supersearch-plugin/blob/main/HOW_TO_INSTALL.md) has
 the commands for each client. The first time the server is used, the client sends you to
 [platform.jevlin.ai](https://platform.jevlin.ai) to sign in and pick the project to bill.

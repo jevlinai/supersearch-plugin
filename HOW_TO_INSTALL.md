@@ -57,16 +57,19 @@ client's own page.
 
 ## Install as a plugin
 
-Four clients can take the server as a plugin from this repository: the plugin carries the
-address and a skill, and the client signs you in (Option 2). It holds no key.
+Four clients can take the server as a plugin, `jevlin-supersearch`: the plugin carries the
+address and a skill, and the client signs you in (Option 2). It holds no key. Its files are in
+this repository; the Claude Code and Codex listings are in the `jevlin` marketplace of
+[jevlin-go](https://github.com/jevlinai/jevlin-go), which also offers `jevlin`, the plugin
+that sets up the local CLI. `jevlin-supersearch` is hosted and has nothing to install.
 
 ```bash
-claude plugin marketplace add jevlinai/supersearch-plugin     # Claude Code: then /plugin install jevlin@jevlin
-codex plugin marketplace add jevlinai/supersearch-plugin      # Codex CLI: then /plugins, install jevlin@jevlin
+claude plugin marketplace add jevlinai/jevlin-go     # Claude Code: then /plugin install jevlin-supersearch@jevlin
+codex plugin marketplace add jevlinai/jevlin-go      # Codex CLI: then /plugins, install jevlin-supersearch
 gemini extensions install https://github.com/jevlinai/supersearch-plugin   # Gemini CLI
 ```
 
-Cursor: open this link, or add the repository under **Customize → Plugins**:
+Cursor: open this link:
 `cursor://anysphere.cursor-deeplink/mcp/install?name=jevlin&config=eyJ1cmwiOiJodHRwczovL21jcC5qZXZsaW4uYWkvbWNwIn0%3D`
 
 VS Code with GitHub Copilot, from a terminal:
@@ -75,7 +78,7 @@ VS Code with GitHub Copilot, from a terminal:
 code --add-mcp '{"name":"jevlin","type":"http","url":"https://mcp.jevlin.ai/mcp"}'
 ```
 
-The plugin's files are under [`plugins/jevlin`](plugins/jevlin).
+The plugin's files are under [`plugins/jevlin-supersearch`](plugins/jevlin-supersearch).
 
 ## Option 1, step one: get a key and store it
 

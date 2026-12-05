@@ -14,9 +14,10 @@ import (
 const (
 	root     = "../.."
 	endpoint = "https://mcp.jevlin.ai/mcp"
-	plugin   = "plugins/jevlin"
-	name     = "jevlin"
-	skill    = "supersearch"
+	plugin   = "plugins/jevlin-supersearch"
+	name     = "jevlin-supersearch"
+	registry = "ai.jevlin/supersearch"
+	skill    = "search"
 )
 
 // Every JSON manifest the distribution ships, relative to the repository root.
@@ -26,8 +27,6 @@ var manifests = []string{
 	plugin + "/.claude-plugin/plugin.json",
 	plugin + "/.mcp.json",
 	plugin + "/.cursor-plugin/plugin.json",
-	".claude-plugin/marketplace.json",
-	".agents/plugins/marketplace.json",
 	"gemini-extension.json",
 	"server.json",
 }
@@ -94,7 +93,6 @@ func TestOneVersion(t *testing.T) {
 		plugin + "/plugin.json":                "version",
 		plugin + "/.claude-plugin/plugin.json": "version",
 		plugin + "/.cursor-plugin/plugin.json": "version",
-		".claude-plugin/marketplace.json":      "plugins.0.version",
 		"gemini-extension.json":                "version",
 		"server.json":                          "version",
 	}
@@ -169,27 +167,6 @@ func TestNames(t *testing.T) {
 			t.Errorf("%s: name %q, want %q", rel, got, name)
 		}
 	}
-	for _, rel := range []string{".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json"} {
-		m := object(t, rel)
-		if got := str(t, rel, m, "plugins.0.name"); got != name {
-			t.Errorf("%s: entry name %q, want %q", rel, got, name)
-		}
-	}
-	for _, rel := range []string{".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json"} {
-		if got := str(t, rel, object(t, rel), "name"); got != "jevlin" {
-			t.Errorf("%s: marketplace name %q, want %q", rel, got, "jevlin")
-		}
-	}
-	if got := str(t, ".claude-plugin/marketplace.json", object(t, ".claude-plugin/marketplace.json"), "plugins.0.source"); got != "./"+plugin {
-		t.Errorf("claude marketplace source %q, want %q", got, "./"+plugin)
-	}
-	codex := object(t, ".agents/plugins/marketplace.json")
-	if got := str(t, ".agents/plugins/marketplace.json", codex, "plugins.0.source.path"); got != "./"+plugin {
-		t.Errorf("codex marketplace source path %q, want %q", got, "./"+plugin)
-	}
-	for _, p := range []string{"plugins.0.policy.installation", "plugins.0.policy.authentication", "plugins.0.category"} {
-		str(t, ".agents/plugins/marketplace.json", codex, p)
-	}
 	if got := str(t, plugin+"/plugin.json", object(t, plugin+"/plugin.json"), "$schema"); got != "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json" {
 		t.Errorf("portable plugin.json $schema = %q", got)
 	}
@@ -200,7 +177,7 @@ func TestNames(t *testing.T) {
 
 func TestRegistryEntry(t *testing.T) {
 	m := object(t, "server.json")
-	if got := str(t, "server.json", m, "name"); got != "ai.jevlin/"+name {
+	if got := str(t, "server.json", m, "name"); got != registry {
 		t.Errorf("server.json name %q", got)
 	}
 	if d := str(t, "server.json", m, "description"); len(d) == 0 || len(d) > 100 {
@@ -260,5 +237,20 @@ func TestListingFiles(t *testing.T) {
 	}
 	if got := str(t, "gemini-extension.json", object(t, "gemini-extension.json"), "contextFileName"); got != "GEMINI.md" {
 		t.Errorf("gemini-extension.json contextFileName %q", got)
+	}
+}
+
+// The marketplaces live in jevlin-go, where the Claude Code marketplace is
+// already called "jevlin" and lists this plugin from here as a remote source.
+// A marketplace file in this repository would be a second marketplace named
+// "jevlin" once anyone adds both, and a user cannot register two with one
+// name. So none may exist here.
+func TestNoMarketplaceFiles(t *testing.T) {
+	for _, rel := range []string{".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json"} {
+		if _, err := os.Stat(filepath.Join(root, filepath.FromSlash(rel))); err == nil {
+			t.Errorf("%s exists: the marketplace lives in jevlin-go, and a second one named jevlin would collide", rel)
+		} else if !os.IsNotExist(err) {
+			t.Errorf("%s: %v", rel, err)
+		}
 	}
 }

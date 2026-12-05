@@ -19,12 +19,12 @@ it is used. Plans and prices are at [jevlin.ai](https://jevlin.ai).
 
 ```bash
 # Claude Code
-claude plugin marketplace add jevlinai/supersearch-plugin
-# then, inside Claude Code: /plugin install jevlin@jevlin
+claude plugin marketplace add jevlinai/jevlin-go
+# then, inside Claude Code: /plugin install jevlin-supersearch@jevlin
 
 # Codex CLI
-codex plugin marketplace add jevlinai/supersearch-plugin
-# then, inside Codex: /plugins, and install jevlin@jevlin
+codex plugin marketplace add jevlinai/jevlin-go
+# then, inside Codex: /plugins, and install jevlin-supersearch
 
 # Gemini CLI
 gemini extensions install https://github.com/jevlinai/supersearch-plugin
@@ -33,8 +33,11 @@ gemini extensions install https://github.com/jevlinai/supersearch-plugin
 code --add-mcp '{"name":"jevlin","type":"http","url":"https://mcp.jevlin.ai/mcp"}'
 ```
 
-Cursor: add this repository under **Customize, Plugins**, or open the link in
-[HOW_TO_INSTALL.md](HOW_TO_INSTALL.md#install-as-a-plugin).
+Cursor: open the install link in [HOW_TO_INSTALL.md](HOW_TO_INSTALL.md#install-as-a-plugin).
+
+The `jevlin` marketplace in [jevlin-go](https://github.com/jevlinai/jevlin-go) also offers the
+`jevlin` plugin, which is different: that one sets up the local `jevlin` CLI and its hooks,
+while `jevlin-supersearch` is hosted and has nothing to install.
 
 ### Can I use another client, or a key instead of signing in?
 
@@ -43,8 +46,7 @@ API key in a header.
 
 ## What is in this repository?
 
-- `plugins/jevlin/`: the plugin, in the formats Claude Code, Codex and Cursor read
-- `.claude-plugin/`, `.agents/plugins/`: the marketplace files for Claude Code and Codex
+- `plugins/jevlin-supersearch/`: the plugin, in the formats Claude Code, Codex and Cursor read. Its marketplace listing lives in `jevlin-go`.
 - `gemini-extension.json`, `GEMINI.md`: the Gemini CLI extension
 - `server.json`: the MCP registry entry
 - `tools/manifests/`: tests that keep these files consistent (`go test ./tools/manifests/...`)
