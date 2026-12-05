@@ -1,12 +1,12 @@
 {
-  "name": "supersearch",
-  "description": "Jevlin search for coding agents, as a plugin that connects the hosted Jevlin MCP server. Plans and prices are at jevlin.ai.",
+  "name": "jevlin",
+  "description": "SuperSearch for coding agents, as a plugin that connects the hosted Jevlin MCP server. Plans and prices are at jevlin.ai.",
   "owner": { "name": "Jevlin", "url": "https://jevlin.ai" },
   "plugins": [
     {
-      "name": "jevlin-search",
-      "source": "./plugins/jevlin-search",
-      "description": "Jevlin search for coding agents: one web search that asks several search engines at once and returns a single merged list, with every result naming the engines that found it, plus fetch for page text. Hosted MCP server; nothing to install. Plans and prices are at jevlin.ai.",
+      "name": "jevlin",
+      "source": "./plugins/jevlin",
+      "description": "SuperSearch for coding agents: one web search that asks several search engines at once and returns a single merged list, with every result naming the engines that found it, plus fetch for page text. Hosted MCP server; nothing to install. Plans and prices are at jevlin.ai.",
       "version": "0.1.0",
       "category": "search",
       "tags": ["search", "web-search", "research", "mcp"]

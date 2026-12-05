@@ -1,4 +1,4 @@
-# Jevlin search
+# Jevlin SuperSearch
 
 Web search for your coding agent, as a plugin that connects the hosted Jevlin MCP server.
 One `search` asks several search engines at once and returns a single merged list, with

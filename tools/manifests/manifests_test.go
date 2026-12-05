@@ -14,8 +14,9 @@ import (
 const (
 	root     = "../.."
 	endpoint = "https://mcp.jevlin.ai/mcp"
-	plugin   = "plugins/jevlin-search"
-	name     = "jevlin-search"
+	plugin   = "plugins/jevlin"
+	name     = "jevlin"
+	skill    = "supersearch"
 )
 
 // Every JSON manifest the distribution ships, relative to the repository root.
@@ -153,7 +154,7 @@ func TestNoCredentialInManifests(t *testing.T) {
 			t.Errorf("%s holds something shaped like a credential", rel)
 		}
 	}
-	for _, rel := range []string{plugin + "/README.md", plugin + "/skills/" + name + "/SKILL.md", "GEMINI.md"} {
+	for _, rel := range []string{plugin + "/README.md", plugin + "/skills/" + skill + "/SKILL.md", "GEMINI.md"} {
 		if m := keyShape.Find(read(t, rel)); m != nil {
 			t.Errorf("%s holds something shaped like a credential", rel)
 		}
@@ -172,6 +173,11 @@ func TestNames(t *testing.T) {
 		m := object(t, rel)
 		if got := str(t, rel, m, "plugins.0.name"); got != name {
 			t.Errorf("%s: entry name %q, want %q", rel, got, name)
+		}
+	}
+	for _, rel := range []string{".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json"} {
+		if got := str(t, rel, object(t, rel), "name"); got != "jevlin" {
+			t.Errorf("%s: marketplace name %q, want %q", rel, got, "jevlin")
 		}
 	}
 	if got := str(t, ".claude-plugin/marketplace.json", object(t, ".claude-plugin/marketplace.json"), "plugins.0.source"); got != "./"+plugin {
@@ -194,7 +200,7 @@ func TestNames(t *testing.T) {
 
 func TestRegistryEntry(t *testing.T) {
 	m := object(t, "server.json")
-	if got := str(t, "server.json", m, "name"); got != "io.github.jevlinai/"+name {
+	if got := str(t, "server.json", m, "name"); got != "ai.jevlin/"+name {
 		t.Errorf("server.json name %q", got)
 	}
 	if d := str(t, "server.json", m, "description"); len(d) == 0 || len(d) > 100 {
@@ -238,9 +244,9 @@ func TestListingFiles(t *testing.T) {
 		t.Errorf("README has %d words outside code blocks; the directory wants 40", words)
 	}
 
-	skill := string(read(t, plugin+"/skills/"+name+"/SKILL.md"))
-	if !strings.HasPrefix(skill, "---\nname: "+name+"\n") {
-		t.Errorf("SKILL.md frontmatter does not start with name: %s", name)
+	skill := string(read(t, plugin+"/skills/"+skill+"/SKILL.md"))
+	if !strings.HasPrefix(skill, "---\nname: "+skill+"\n") {
+		t.Errorf("SKILL.md frontmatter does not start with name: %s", skill)
 	}
 	if !strings.Contains(skill, "description:") {
 		t.Error("SKILL.md has no description")

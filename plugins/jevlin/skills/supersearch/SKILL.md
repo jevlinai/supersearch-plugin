@@ -1,9 +1,9 @@
 ---
-name: jevlin-search
+name: supersearch
 description: "Search the web with Jevlin: one `search` asks several search engines at once and returns a single merged, source-labelled list; `fetch` reads pages it returned. Use when the user asks for current information, documentation, prices, releases, news, or anything that is not in the codebase, and when they name Jevlin. Also covers the session, turn and feedback calls the server expects."
 ---
 
-# Jevlin search
+# Jevlin SuperSearch
 
 Jevlin is a hosted search server this plugin connects. Its tools come from the `jevlin`
 MCP server; this skill says when and how to use them. The server also sends these rules

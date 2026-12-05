@@ -61,8 +61,8 @@ Four clients can take the server as a plugin from this repository: the plugin ca
 address and a skill, and the client signs you in (Option 2). It holds no key.
 
 ```bash
-claude plugin marketplace add jevlinai/supersearch-plugin     # Claude Code: then /plugin install jevlin-search@supersearch
-codex plugin marketplace add jevlinai/supersearch-plugin      # Codex CLI: then /plugins
+claude plugin marketplace add jevlinai/supersearch-plugin     # Claude Code: then /plugin install jevlin@jevlin
+codex plugin marketplace add jevlinai/supersearch-plugin      # Codex CLI: then /plugins, install jevlin@jevlin
 gemini extensions install https://github.com/jevlinai/supersearch-plugin   # Gemini CLI
 ```
 
@@ -75,7 +75,7 @@ VS Code with GitHub Copilot, from a terminal:
 code --add-mcp '{"name":"jevlin","type":"http","url":"https://mcp.jevlin.ai/mcp"}'
 ```
 
-The plugin's files are under [`plugins/jevlin-search`](plugins/jevlin-search).
+The plugin's files are under [`plugins/jevlin`](plugins/jevlin).
 
 ## Option 1, step one: get a key and store it
 

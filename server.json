@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.jevlinai/jevlin-search",
-  "title": "Jevlin search",
-  "description": "Web search for agents: several engines, one merged source-labelled list. Hosted; sign in or key.",
+  "name": "ai.jevlin/jevlin",
+  "title": "Jevlin",
+  "description": "SuperSearch for coding agents: several engines, one merged list. Hosted; sign in or key.",
   "version": "0.1.0",
   "websiteUrl": "https://jevlin.ai",
   "repository": {

@@ -6,11 +6,11 @@
   <a href="https://jevlin.ai"><img src="https://img.shields.io/badge/jevlin.ai-site-111" alt="jevlin.ai"></a>
 </p>
 
-**Supersearch for coding agents.** One web search that asks several search engines at once and
+**SuperSearch for coding agents.** One web search that asks several search engines at once and
 returns a single merged list, with every result naming the engines that found it.
 
 This repository holds the plugin for Claude Code, Codex, Cursor and Gemini CLI, and the MCP
-registry entry for the hosted Jevlin search server at `https://mcp.jevlin.ai/mcp`. The server
+registry entry for the hosted Jevlin SuperSearch server at `https://mcp.jevlin.ai/mcp`. The server
 itself is hosted by Jevlin and is not in this repository: the plugin carries its address and a
 skill that tells your agent how to use it, and no key. Your client signs you in the first time
 it is used. Plans and prices are at [jevlin.ai](https://jevlin.ai).
@@ -20,11 +20,11 @@ it is used. Plans and prices are at [jevlin.ai](https://jevlin.ai).
 ```bash
 # Claude Code
 claude plugin marketplace add jevlinai/supersearch-plugin
-# then, inside Claude Code: /plugin install jevlin-search@supersearch
+# then, inside Claude Code: /plugin install jevlin@jevlin
 
 # Codex CLI
 codex plugin marketplace add jevlinai/supersearch-plugin
-# then, inside Codex: /plugins
+# then, inside Codex: /plugins, and install jevlin@jevlin
 
 # Gemini CLI
 gemini extensions install https://github.com/jevlinai/supersearch-plugin
@@ -43,7 +43,7 @@ API key in a header.
 
 ## What is in this repository?
 
-- `plugins/jevlin-search/`: the plugin, in the formats Claude Code, Codex and Cursor read
+- `plugins/jevlin/`: the plugin, in the formats Claude Code, Codex and Cursor read
 - `.claude-plugin/`, `.agents/plugins/`: the marketplace files for Claude Code and Codex
 - `gemini-extension.json`, `GEMINI.md`: the Gemini CLI extension
 - `server.json`: the MCP registry entry

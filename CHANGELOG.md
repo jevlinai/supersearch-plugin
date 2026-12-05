@@ -8,5 +8,5 @@ First listing.
   usage skill, with no key in any file.
 - Marketplace files for Claude Code and Codex.
 - The Gemini CLI extension.
-- The MCP registry entry, `io.github.jevlinai/jevlin-search`.
+- The MCP registry entry, `ai.jevlin/jevlin`.
 - The install guide for every other client.
