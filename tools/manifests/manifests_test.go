@@ -244,11 +244,11 @@ func TestListingFiles(t *testing.T) {
 		t.Errorf("README has %d words outside code blocks; the directory wants 40", words)
 	}
 
-	skill := string(read(t, plugin+"/skills/"+skill+"/SKILL.md"))
-	if !strings.HasPrefix(skill, "---\nname: "+skill+"\n") {
+	body := string(read(t, plugin+"/skills/"+skill+"/SKILL.md"))
+	if !strings.HasPrefix(body, "---\nname: "+skill+"\n") {
 		t.Errorf("SKILL.md frontmatter does not start with name: %s", skill)
 	}
-	if !strings.Contains(skill, "description:") {
+	if !strings.Contains(body, "description:") {
 		t.Error("SKILL.md has no description")
 	}
 	// The Gemini context file carries the same rules as the skill.
