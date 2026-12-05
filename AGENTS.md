@@ -17,7 +17,10 @@ later. Never add:
 - internal hostnames, server or machine names, IP addresses or private endpoints;
 - names of internal repositories, internal plans or pricing beyond "plans and prices are at
   jevlin.ai";
-- customer or partner names, or the names of the search engines behind the service.
+- customer names or customer data, unless the customer has given written permission;
+- partner names, until there is an agreement or an admin has explicitly approved it.
+
+Search engine names are fine, and needed: say which engines the service asks.
 
 ## Merging to `main` ships to users
 
