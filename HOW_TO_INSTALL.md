@@ -61,7 +61,7 @@ Four clients can take the server as a plugin from this repository: the plugin ca
 address and a skill, and the client signs you in (Option 2). It holds no key.
 
 ```bash
-claude plugin marketplace add jevlinai/supersearch-plugin     # Claude Code: then /plugin install jevlin-search@jevlin-mcp
+claude plugin marketplace add jevlinai/supersearch-plugin     # Claude Code: then /plugin install jevlin-search@supersearch
 codex plugin marketplace add jevlinai/supersearch-plugin      # Codex CLI: then /plugins
 gemini extensions install https://github.com/jevlinai/supersearch-plugin   # Gemini CLI
 ```

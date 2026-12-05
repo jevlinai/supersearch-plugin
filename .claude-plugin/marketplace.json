@@ -1,5 +1,5 @@
 {
-  "name": "jevlin-mcp",
+  "name": "supersearch",
   "description": "Jevlin search for coding agents, as a plugin that connects the hosted Jevlin MCP server. Plans and prices are at jevlin.ai.",
   "owner": { "name": "Jevlin", "url": "https://jevlin.ai" },
   "plugins": [

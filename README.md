@@ -20,7 +20,7 @@ it is used. Plans and prices are at [jevlin.ai](https://jevlin.ai).
 ```bash
 # Claude Code
 claude plugin marketplace add jevlinai/supersearch-plugin
-# then, inside Claude Code: /plugin install jevlin-search@jevlin-mcp
+# then, inside Claude Code: /plugin install jevlin-search@supersearch
 
 # Codex CLI
 codex plugin marketplace add jevlinai/supersearch-plugin
