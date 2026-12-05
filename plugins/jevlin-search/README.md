@@ -1,0 +1,34 @@
+# Jevlin search
+
+Web search for your coding agent, as a plugin that connects the hosted Jevlin MCP server.
+One `search` asks several search engines at once and returns a single merged list, with
+every result naming the engines that found it. `fetch` reads the pages a search returned.
+There is nothing to download and nothing to run: the plugin carries the server's address
+and a skill that tells the agent how to use it.
+
+## Use it
+
+Install the plugin from your agent's marketplace, or add this repository as one; the
+[install guide](https://github.com/jevlinai/jevlin-search/blob/main/HOW_TO_INSTALL.md) has
+the commands for each client. The first time the server is used, the client sends you to
+[platform.jevlin.ai](https://platform.jevlin.ai) to sign in and pick the project to bill.
+Then ask for current information, or name Jevlin in your request.
+
+Clients that take a key in a header instead of a sign-in are set up by hand; the install
+guide shows how. The plugin itself carries no key and no secret.
+
+## Data
+
+Each search goes to `https://mcp.jevlin.ai/mcp` under your own connection. The server
+forwards it to the Jevlin search router and returns the router's answer; it keeps no
+query, no result and no credential of its own. Searches are billed to the project you
+chose at sign-in; see the [privacy policy](https://platform.jevlin.ai/privacy) and the
+[terms](https://platform.jevlin.ai/terms).
+
+## What is where
+
+- `plugin.json`, `mcp.json`, `skills/`: the portable [Agent Plugins](https://agent-plugins.org)
+  form, read by Codex and Cursor.
+- `.claude-plugin/plugin.json`, `.mcp.json`: what Claude Code, claude.ai and Cowork read.
+- `.cursor-plugin/plugin.json`: Cursor's own manifest.
+- `icon.png`: the 400×400 listing icon.

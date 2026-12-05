@@ -1,0 +1,12 @@
+{
+  "name": "jevlin-mcp",
+  "plugins": [
+    {
+      "name": "jevlin-search",
+      "source": { "source": "local", "path": "./plugins/jevlin-search" },
+      "interface": { "displayName": "Jevlin search" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

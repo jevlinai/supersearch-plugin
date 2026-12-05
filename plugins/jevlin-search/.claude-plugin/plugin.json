@@ -1,0 +1,16 @@
+{
+  "name": "jevlin-search",
+  "displayName": "Jevlin search",
+  "version": "0.1.0",
+  "description": "Jevlin search for coding agents: one web search that asks several search engines at once and returns a single merged list, with every result naming the engines that found it, plus fetch for page text. Hosted MCP server; nothing to install. Plans and prices are at jevlin.ai.",
+  "author": { "name": "Jevlin", "url": "https://jevlin.ai" },
+  "homepage": "https://github.com/jevlinai/jevlin-search/blob/main/HOW_TO_INSTALL.md",
+  "repository": "https://github.com/jevlinai/jevlin-search",
+  "license": "Apache-2.0",
+  "keywords": ["search", "web-search", "research", "documentation", "mcp", "remote", "multi-engine", "fan-out"],
+  "icon": "./icon.png",
+  "documentationUrl": "https://github.com/jevlinai/jevlin-search/blob/main/HOW_TO_INSTALL.md",
+  "supportUrl": "https://github.com/jevlinai/jevlin-search/issues",
+  "privacyPolicyUrl": "https://platform.jevlin.ai/privacy",
+  "termsOfServiceUrl": "https://platform.jevlin.ai/terms"
+}
