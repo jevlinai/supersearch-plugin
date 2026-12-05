@@ -1,0 +1,39 @@
+name: Feature request
+description: Propose an enhancement to the plugin, its listing or the install guide
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for non-security requests. Security problems go through [SECURITY.md](https://github.com/jevlinai/supersearch-plugin/blob/main/SECURITY.md).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: What problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: Affected client
+      options:
+        - Claude Code
+        - Codex
+        - Cursor
+        - Gemini CLI
+        - MCP registry
+        - install guide
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

@@ -1,4 +1,4 @@
-module github.com/jevlinai/jevlin-search
+module github.com/jevlinai/supersearch-plugin
 
 go 1.27.0
 

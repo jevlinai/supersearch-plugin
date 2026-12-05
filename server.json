@@ -6,7 +6,7 @@
   "version": "0.1.0",
   "websiteUrl": "https://jevlin.ai",
   "repository": {
-    "url": "https://github.com/jevlinai/jevlin-search",
+    "url": "https://github.com/jevlinai/supersearch-plugin",
     "source": "github"
   },
   "remotes": [

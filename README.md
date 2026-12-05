@@ -1,24 +1,33 @@
-# Jevlin search plugins
+<p align="center"><img src="https://raw.githubusercontent.com/jevlinai/jevlin-go/734aba4f98c8d484a0bcb26c4f2b25ffccca41a1/docs/assets/jevlin-logo.png" alt="jevlin" width="220"></p>
+<p align="center">
+  <a href="https://github.com/jevlinai/supersearch-plugin/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/jevlinai/supersearch-plugin/ci.yml?branch=main&label=ci" alt="ci"></a>
+  <a href="https://github.com/jevlinai/supersearch-plugin/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="license"></a>
+  <a href="https://github.com/jevlinai/supersearch-plugin/blob/main/CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen" alt="PRs welcome"></a>
+  <a href="https://jevlin.ai"><img src="https://img.shields.io/badge/jevlin.ai-site-111" alt="jevlin.ai"></a>
+</p>
 
-Plugins and the MCP registry entry for the hosted Jevlin search server at
-`https://mcp.jevlin.ai/mcp`. One `search` asks several search engines at once and returns a
-single merged list; `fetch` reads the pages it found. The server itself is hosted by Jevlin
-and is not in this repository: the plugins carry its address and a skill that tells your
-agent how to use it, and no key. Your client signs you in the first time it is used.
+**Supersearch for coding agents.** One web search that asks several search engines at once and
+returns a single merged list, with every result naming the engines that found it.
 
-## Install
+This repository holds the plugin for Claude Code, Codex, Cursor and Gemini CLI, and the MCP
+registry entry for the hosted Jevlin search server at `https://mcp.jevlin.ai/mcp`. The server
+itself is hosted by Jevlin and is not in this repository: the plugin carries its address and a
+skill that tells your agent how to use it, and no key. Your client signs you in the first time
+it is used. Plans and prices are at [jevlin.ai](https://jevlin.ai).
+
+## How do I install it?
 
 ```bash
 # Claude Code
-claude plugin marketplace add jevlinai/jevlin-search
+claude plugin marketplace add jevlinai/supersearch-plugin
 # then, inside Claude Code: /plugin install jevlin-search@jevlin-mcp
 
 # Codex CLI
-codex plugin marketplace add jevlinai/jevlin-search
+codex plugin marketplace add jevlinai/supersearch-plugin
 # then, inside Codex: /plugins
 
 # Gemini CLI
-gemini extensions install https://github.com/jevlinai/jevlin-search
+gemini extensions install https://github.com/jevlinai/supersearch-plugin
 
 # VS Code with GitHub Copilot
 code --add-mcp '{"name":"jevlin","type":"http","url":"https://mcp.jevlin.ai/mcp"}'
@@ -27,10 +36,12 @@ code --add-mcp '{"name":"jevlin","type":"http","url":"https://mcp.jevlin.ai/mcp"
 Cursor: add this repository under **Customize, Plugins**, or open the link in
 [HOW_TO_INSTALL.md](HOW_TO_INSTALL.md#install-as-a-plugin).
 
-[HOW_TO_INSTALL.md](HOW_TO_INSTALL.md) covers every other client, and connecting with an
-API key instead of signing in.
+### Can I use another client, or a key instead of signing in?
 
-## What is here
+Yes. [HOW_TO_INSTALL.md](HOW_TO_INSTALL.md) covers every other client, and connecting with an
+API key in a header.
+
+## What is in this repository?
 
 - `plugins/jevlin-search/`: the plugin, in the formats Claude Code, Codex and Cursor read
 - `.claude-plugin/`, `.agents/plugins/`: the marketplace files for Claude Code and Codex
@@ -38,16 +49,16 @@ API key instead of signing in.
 - `server.json`: the MCP registry entry
 - `tools/manifests/`: tests that keep these files consistent (`go test ./tools/manifests/...`)
 
-## Links
+## Where do I find the terms and privacy policy?
 
-[jevlin.ai](https://jevlin.ai), plans and prices
- · [privacy policy](https://platform.jevlin.ai/privacy)
- · [terms](https://platform.jevlin.ai/terms)
+[Privacy policy](https://platform.jevlin.ai/privacy) and [terms](https://platform.jevlin.ai/terms).
 
-## Issues
+## How do I report a problem?
 
-Report a problem with a plugin or its listing as an
-[issue in this repository](https://github.com/jevlinai/jevlin-search/issues). For account or
-billing questions, use the platform at https://platform.jevlin.ai.
+Open an [issue](https://github.com/jevlinai/supersearch-plugin/issues) for a problem with a plugin or its listing. A
+security problem is not an issue: follow [SECURITY.md](SECURITY.md). For account or billing
+questions, use the [platform](https://platform.jevlin.ai).
 
-Licensed under Apache-2.0; see [LICENSE](LICENSE).
+## License
+
+Apache-2.0; see [LICENSE](LICENSE).

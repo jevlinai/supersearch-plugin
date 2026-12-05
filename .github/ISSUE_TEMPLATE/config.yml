@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/jevlinai/supersearch-plugin/security/advisories/new
+    about: Report it privately, never in a public issue. See SECURITY.md.
+  - name: Plans, prices and the product
+    url: https://jevlin.ai
+    about: About Jevlin search, plans and prices.
+  - name: Account, keys and billing
+    url: https://platform.jevlin.ai
+    about: Sign in to the platform for keys, connected apps and billing.

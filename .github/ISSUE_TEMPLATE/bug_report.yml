@@ -1,0 +1,59 @@
+name: Bug report
+description: Report a defect in the plugin, its listing or the install guide (not a security vulnerability)
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not report security vulnerabilities here.** Use private vulnerability reporting; see [SECURITY.md](https://github.com/jevlinai/supersearch-plugin/blob/main/SECURITY.md).
+  - type: input
+    id: provenance
+    attributes:
+      label: Where it was seen (client, version, system)
+      description: The client and its version, your operating system, and how you installed the plugin.
+      placeholder: "macOS arm64, Claude Code 2.1, claude plugin marketplace add"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: Client
+      options:
+        - Claude Code
+        - Codex
+        - Cursor
+        - Gemini CLI
+        - VS Code with GitHub Copilot
+        - MCP registry entry
+        - install guide
+        - unsure
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / output
+      description: Relevant output. Redact any API key.
+      render: shell

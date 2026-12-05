@@ -9,7 +9,7 @@ and a skill that tells the agent how to use it.
 ## Use it
 
 Install the plugin from your agent's marketplace, or add this repository as one; the
-[install guide](https://github.com/jevlinai/jevlin-search/blob/main/HOW_TO_INSTALL.md) has
+[install guide](https://github.com/jevlinai/supersearch-plugin/blob/main/HOW_TO_INSTALL.md) has
 the commands for each client. The first time the server is used, the client sends you to
 [platform.jevlin.ai](https://platform.jevlin.ai) to sign in and pick the project to bill.
 Then ask for current information, or name Jevlin in your request.
