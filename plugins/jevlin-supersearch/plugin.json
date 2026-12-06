@@ -3,11 +3,23 @@
   "name": "jevlin-supersearch",
   "version": "0.1.0",
   "description": "SuperSearch for coding agents: one web search that asks several search engines at once and returns a single merged list, with every result naming the engines that found it, plus fetch for page text. Hosted MCP server; nothing to install. Plans and prices are at jevlin.ai.",
-  "author": { "name": "Jevlin", "url": "https://jevlin.ai" },
+  "author": {
+    "name": "Jevlin",
+    "url": "https://jevlin.ai"
+  },
   "homepage": "https://github.com/jevlinai/supersearch-plugin/blob/main/HOW_TO_INSTALL.md",
   "repository": "https://github.com/jevlinai/supersearch-plugin",
   "license": "Apache-2.0",
-  "keywords": ["search", "web-search", "research", "documentation", "mcp", "remote", "multi-engine", "fan-out"],
+  "keywords": [
+    "search",
+    "web-search",
+    "research",
+    "documentation",
+    "mcp",
+    "remote",
+    "multi-engine",
+    "fan-out"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
@@ -16,7 +28,83 @@
         "developerName": "Jevlin",
         "websiteURL": "https://jevlin.ai",
         "privacyPolicyURL": "https://platform.jevlin.ai/privacy",
-        "termsOfServiceURL": "https://platform.jevlin.ai/terms"
+        "termsOfServiceURL": "https://platform.jevlin.ai/terms",
+        "longDescription": "Jevlin SuperSearch gives your agent one web search that asks several search engines at once and returns a single merged list, with every result naming the engines that found it. fetch reads the text of pages a search returned. The server is hosted by Jevlin; the plugin carries only its address and a skill that tells the agent how to use it, and no key. You sign in with your Jevlin account the first time it is used and choose the project to bill. Plans and prices are at jevlin.ai.",
+        "supportURL": "https://github.com/jevlinai/supersearch-plugin/issues",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Use Jevlin to find the current documentation for this library's latest release.",
+          "Search with Jevlin for what changed in this API this month, with sources.",
+          "Use Jevlin to compare how three sources describe this error and cite them."
+        ],
+        "composerIcon": "./icon.png",
+        "logo": "./icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Current documentation lookup",
+              "prompt": "Use Jevlin to find the official release notes for the latest Go release and summarise the net/http changes.",
+              "tools_triggered": [
+                "search"
+              ],
+              "expected_behavior": "Calls search once, receives one merged list whose results name the engines that found them, summarises from the result excerpts and cites the pages. Calls feedback and turn_end before finishing."
+            },
+            {
+              "description": "Search then read a page",
+              "prompt": "Search with Jevlin for the Docusaurus sidebar configuration docs, then read the page and tell me how to nest categories.",
+              "tools_triggered": [
+                "search",
+                "fetch"
+              ],
+              "expected_behavior": "Calls search, then fetch on one page the search returned, answers from the fetched text, cites the page, and reports the page as cited through feedback."
+            },
+            {
+              "description": "Recent changes with a recency window",
+              "prompt": "Using Jevlin, what changed in the Model Context Protocol specification in the last month?",
+              "tools_triggered": [
+                "search"
+              ],
+              "expected_behavior": "Calls search with recency set to month, reports the changes with dates and links, and does not invent changes absent from the results."
+            },
+            {
+              "description": "Account limits and spend",
+              "prompt": "Ask Jevlin what my rate limits and today's spend are.",
+              "tools_triggered": [
+                "account"
+              ],
+              "expected_behavior": "Calls account, which is free, and reports the limits, spend and available tiers it returned without calling search."
+            },
+            {
+              "description": "Multi-query research with session and feedback",
+              "prompt": "Research with Jevlin which web search APIs offer date filtering, compare three of them, and tell me which pages you relied on.",
+              "tools_triggered": [
+                "search",
+                "feedback",
+                "turn_end"
+              ],
+              "expected_behavior": "Runs one or more searches reusing the session id the first result returned, compares three sources with links, then calls feedback with the cited pages and turn_end once."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Local code edit, no web information needed",
+              "prompt": "Rename the variable count to total in main.go and run the tests."
+            },
+            {
+              "description": "Arithmetic",
+              "prompt": "What is 17 multiplied by 23?"
+            },
+            {
+              "description": "Creative writing",
+              "prompt": "Write a short poem about autumn."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First public release of the Jevlin SuperSearch plugin: search across several engines with one merged, source-labelled list, fetch for page text, and the session, feedback and turn calls the server expects."
       }
     }
   }
