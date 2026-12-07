@@ -3,12 +3,7 @@
   "mcpServers": {
     "jevlin": {
       "type": "streamable-http",
-      "url": "https://mcp.jevlin.ai/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": { "type": "oauth", "client": { "mode": "dcr" } }
-        }
-      }
+      "url": "https://mcp.jevlin.ai/mcp"
     }
   }
 }

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "jevlin": {
+      "type": "streamable-http",
+      "url": "https://mcp.jevlin.ai/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://platform.jevlin.ai/connect/mcp",
+            "tokenUrl": "https://platform.jevlin.ai/oauth/token",
+            "client": {
+              "mode": "dcr",
+              "registrationUrl": "https://platform.jevlin.ai/oauth/register"
+            }
+          }
+        }
+      }
+    }
+  }
+}

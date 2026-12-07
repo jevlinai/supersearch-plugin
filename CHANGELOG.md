@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+- The portable `mcp.json` names only the server's address, as Anthropic's directory
+  requires; the OpenAI portal ZIP, built by `tools/openai/zip.sh`, carries the OAuth
+  endpoints the portal requires.
+
 ## [0.1.0]
 
 First listing.
