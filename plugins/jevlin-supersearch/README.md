@@ -8,10 +8,10 @@ and a skill that tells the agent how to use it.
 
 ## Use it
 
-Install the plugin from the `jevlin` marketplace (`claude plugin marketplace add
-jevlinai/jevlin-go`, then `/plugin install jevlin-supersearch@jevlin`); the
+Add the `jevlin` marketplace (`claude plugin marketplace add jevlinai/jevlin-go`), then
+install `jevlin-supersearch` from it with the plugin command; the
 [install guide](https://github.com/jevlinai/supersearch-plugin/blob/main/HOW_TO_INSTALL.md) has
-the commands for each client. The first time the server is used, the client sends you to
+the exact commands for each client. The first time the server is used, the client sends you to
 [platform.jevlin.ai](https://platform.jevlin.ai) to sign in and pick the project to bill.
 Then ask for current information, or name Jevlin in your request.
 
@@ -33,4 +33,4 @@ chose at sign-in; see the [privacy policy](https://platform.jevlin.ai/privacy) a
   discovers the sign-in from the server itself.
 - `.claude-plugin/plugin.json`, `.mcp.json`: what Claude Code, claude.ai and Cowork read.
 - `.cursor-plugin/plugin.json`: Cursor's own manifest.
-- `icon.png`: the 400×400 listing icon.
+- The listing icon, a 400 by 400 PNG that the directories show next to the name.
