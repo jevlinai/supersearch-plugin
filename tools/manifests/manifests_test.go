@@ -29,6 +29,7 @@ var manifests = []string{
 	plugin + "/.cursor-plugin/plugin.json",
 	"gemini-extension.json",
 	"server.json",
+	"tools/openai/mcp.json",
 }
 
 func read(t *testing.T, rel string) []byte {
@@ -252,5 +253,76 @@ func TestNoMarketplaceFiles(t *testing.T) {
 		} else if !os.IsNotExist(err) {
 			t.Errorf("%s: %v", rel, err)
 		}
+	}
+}
+
+// Anthropic's directory accepts another tool's server list only when each entry
+// has the fields of a remote server, a public https address, no oauth and no
+// ${...}. The OpenAI portal, on the other hand, requires the OAuth endpoints in
+// the ZIP it receives, so those live in tools/openai/mcp.json and are swapped in
+// by tools/openai/zip.sh when the ZIP is built.
+func TestPortableServerListIsPlain(t *testing.T) {
+	rel := plugin + "/mcp.json"
+	servers, ok := at(t, rel, object(t, rel), "mcpServers").(map[string]any)
+	if !ok {
+		t.Fatalf("%s: mcpServers is not an object", rel)
+	}
+	for key, v := range servers {
+		entry, ok := v.(map[string]any)
+		if !ok {
+			t.Fatalf("%s: %s is not an object", rel, key)
+		}
+		for field, val := range entry {
+			if field != "type" && field != "url" {
+				t.Errorf("%s: %s has %q; the directory refuses anything beyond type and url", rel, key, field)
+			}
+			if s, _ := val.(string); strings.Contains(s, "${") {
+				t.Errorf("%s: %s.%s = %q contains ${", rel, key, field, s)
+			}
+		}
+		if u := str(t, rel, entry, "url"); !strings.HasPrefix(u, "https://") {
+			t.Errorf("%s: %s.url %q is not https", rel, key, u)
+		}
+	}
+	if strings.Contains(strings.ToLower(string(read(t, rel))), "oauth") {
+		t.Errorf("%s mentions oauth; keep the auth block in tools/openai/mcp.json", rel)
+	}
+}
+
+func TestOpenAIOverlay(t *testing.T) {
+	const rel = "tools/openai/mcp.json"
+	m := object(t, rel)
+	if got := str(t, rel, m, "mcpServers.jevlin.url"); got != endpoint {
+		t.Errorf("%s: url %q, want %q", rel, got, endpoint)
+	}
+	if got := str(t, rel, m, "mcpServers.jevlin.type"); got != "streamable-http" {
+		t.Errorf("%s: type %q", rel, got)
+	}
+	ext, ok := at(t, rel, m, "mcpServers.jevlin.extensions").(map[string]any)
+	if !ok {
+		t.Fatalf("%s: extensions is not an object", rel)
+	}
+	oa, ok := ext["com.openai"].(map[string]any)
+	if !ok {
+		t.Fatalf("%s: extensions has no com.openai object", rel)
+	}
+	if got := str(t, rel, oa, "auth.type"); got != "oauth" {
+		t.Errorf("%s: auth.type %q", rel, got)
+	}
+	if got := str(t, rel, oa, "auth.client.mode"); got != "dcr" {
+		t.Errorf("%s: auth.client.mode %q", rel, got)
+	}
+	for _, p := range []string{"auth.authorizationUrl", "auth.tokenUrl", "auth.client.registrationUrl"} {
+		if u := str(t, rel, oa, p); !strings.HasPrefix(u, "https://platform.jevlin.ai/") {
+			t.Errorf("%s: %s = %q; the authorization server is platform.jevlin.ai", rel, p, u)
+		}
+	}
+	if strings.Contains(string(read(t, rel)), "clientSecret") {
+		t.Errorf("%s carries a client secret; the portal rejects it and the repository is public", rel)
+	}
+	// Everything but the auth block is the repository's mcp.json.
+	plain := object(t, plugin+"/mcp.json")
+	if str(t, rel, m, "$schema") != str(t, plugin+"/mcp.json", plain, "$schema") {
+		t.Errorf("%s: $schema differs from the plugin's mcp.json", rel)
 	}
 }

@@ -29,7 +29,8 @@ chose at sign-in; see the [privacy policy](https://platform.jevlin.ai/privacy) a
 ## What is where
 
 - `plugin.json`, `mcp.json`, `skills/`: the portable [Agent Plugins](https://agent-plugins.org)
-  form, read by Codex and Cursor.
+  form, read by Codex and Cursor. `mcp.json` names only the server's address; the client
+  discovers the sign-in from the server itself.
 - `.claude-plugin/plugin.json`, `.mcp.json`: what Claude Code, claude.ai and Cowork read.
 - `.cursor-plugin/plugin.json`: Cursor's own manifest.
 - `icon.png`: the 400×400 listing icon.

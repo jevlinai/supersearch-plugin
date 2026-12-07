@@ -58,6 +58,16 @@ catalog in this repository, it gets a name that cannot collide, agreed with the 
 3. Publishing `server.json` to the MCP Registry needs the domain key for `ai.jevlin`, which the
    owner holds. Do not run `mcp-publisher publish` yourself; ask for it.
 
+## Two directories, two shapes of `mcp.json`
+
+Anthropic's directory scans the plugin folder and refuses any server list that declares
+`oauth` or anything beyond a remote server's `type` and `url`; the OpenAI plugin portal
+requires the OAuth endpoints inside the ZIP it receives. So `plugins/jevlin-supersearch/mcp.json`
+stays plain, the OpenAI auth block lives in `tools/openai/mcp.json`, and `sh tools/openai/zip.sh`
+builds the portal ZIP with that file swapped in. Never add the auth block to the plugin
+folder; `TestPortableServerListIsPlain` enforces this. Clients that install from the
+repository discover the sign-in from the server's own metadata.
+
 ## Checking a change
 
 `go test ./tools/manifests/...` must pass. CI runs it on every pull request.
