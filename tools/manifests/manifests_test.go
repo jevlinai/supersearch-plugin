@@ -326,3 +326,67 @@ func TestOpenAIOverlay(t *testing.T) {
 		t.Errorf("%s: $schema differs from the plugin's mcp.json", rel)
 	}
 }
+
+// The OpenAI plugin portal's limits on the listing fields it reads from the
+// portable plugin.json. A ZIP that breaks one is refused at upload.
+func TestOpenAIListingLimits(t *testing.T) {
+	rel := plugin + "/plugin.json"
+	m := object(t, rel)
+	ext, ok := at(t, rel, m, "extensions").(map[string]any)
+	if !ok {
+		t.Fatalf("%s: extensions is not an object", rel)
+	}
+	oa, ok := ext["com.openai"].(map[string]any)
+	if !ok {
+		t.Fatalf("%s: extensions has no com.openai object", rel)
+	}
+	limits := map[string]int{
+		"interface.displayName":      30,
+		"interface.shortDescription": 30,
+		"interface.longDescription":  4000,
+		"interface.developerName":    80,
+	}
+	for path, max := range limits {
+		if s := str(t, rel, oa, path); len([]rune(s)) == 0 || len([]rune(s)) > max {
+			t.Errorf("%s: %s is %d characters; the portal allows 1..%d", rel, path, len([]rune(s)), max)
+		}
+	}
+	for _, path := range []string{"interface.websiteURL", "interface.supportURL", "interface.privacyPolicyURL", "interface.termsOfServiceURL"} {
+		if u := str(t, rel, oa, path); !strings.HasPrefix(u, "https://") {
+			t.Errorf("%s: %s = %q is not https", rel, path, u)
+		}
+	}
+	caps, ok := at(t, rel, oa, "interface.capabilities").([]any)
+	if !ok || len(caps) == 0 || len(caps) > 20 {
+		t.Fatalf("%s: interface.capabilities wants 1..20 entries, Codex requires it", rel)
+	}
+	for i, c := range caps {
+		if s, _ := c.(string); len([]rune(s)) == 0 || len([]rune(s)) > 120 {
+			t.Errorf("%s: capabilities[%d] is %d characters; the portal allows 1..120", rel, i, len([]rune(s)))
+		}
+	}
+	prompts, ok := at(t, rel, oa, "interface.defaultPrompt").([]any)
+	if !ok || len(prompts) > 3 {
+		t.Fatalf("%s: interface.defaultPrompt wants up to 3 entries", rel)
+	}
+	seen := map[string]bool{}
+	for i, p := range prompts {
+		s, _ := p.(string)
+		if len([]rune(s)) == 0 || len([]rune(s)) > 128 || seen[s] || strings.Contains(s, "@") {
+			t.Errorf("%s: defaultPrompt[%d] %q: 1..128 characters, unique, no @mention", rel, i, s)
+		}
+		seen[s] = true
+	}
+	if pos, _ := at(t, rel, oa, "review.test_cases.positive").([]any); len(pos) != 5 {
+		t.Errorf("%s: review.test_cases.positive has %d cases; the portal wants exactly 5", rel, len(pos))
+	}
+	if neg, _ := at(t, rel, oa, "review.test_cases.negative").([]any); len(neg) != 3 {
+		t.Errorf("%s: review.test_cases.negative has %d cases; the portal wants exactly 3", rel, len(neg))
+	}
+	if rv, ok := at(t, rel, oa, "review").(map[string]any); ok {
+		if u, ok := rv["demo_recording_url"].(string); ok && !strings.HasPrefix(u, "https://") {
+			t.Errorf("%s: review.demo_recording_url %q is not https", rel, u)
+		}
+	}
+	str(t, rel, oa, "publication.release_notes")
+}

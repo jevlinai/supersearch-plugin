@@ -24,7 +24,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Jevlin SuperSearch",
-        "shortDescription": "Web search that asks several engines at once and returns one merged, source-labelled list.",
+        "shortDescription": "Multi-engine web search",
         "developerName": "Jevlin",
         "websiteURL": "https://jevlin.ai",
         "privacyPolicyURL": "https://platform.jevlin.ai/privacy",
@@ -32,6 +32,14 @@
         "longDescription": "Jevlin SuperSearch gives your agent one web search that asks several search engines at once and returns a single merged list, with every result naming the engines that found it. fetch reads the text of pages a search returned. The server is hosted by Jevlin; the plugin carries only its address and a skill that tells the agent how to use it, and no key. You sign in with your Jevlin account the first time it is used and choose the project to bill. Plans and prices are at jevlin.ai.",
         "supportURL": "https://github.com/jevlinai/supersearch-plugin/issues",
         "category": "Productivity",
+        "capabilities": [
+          "Search several engines at once and return one merged, source-labelled list",
+          "Fetch the text of pages a search returned",
+          "Filter results by recency, by domain, or by the web as it was on a past date",
+          "Run up to four rewordings of a query in a single call",
+          "Show the connected account's rate limits, today's spend and available tiers",
+          "Record which results were useful so later searches improve"
+        ],
         "defaultPrompt": [
           "Use Jevlin to find the current documentation for this library's latest release.",
           "Search with Jevlin for what changed in this API this month, with sources.",
