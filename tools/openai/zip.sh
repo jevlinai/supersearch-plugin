@@ -1,7 +1,7 @@
 #!/bin/sh
 # Builds the ZIP the OpenAI plugin portal takes: the plugin folder with
-# tools/openai/mcp.json in place of its mcp.json and without the Claude Code
-# and Cursor manifests. The repository copy carries no auth block because
+# tools/openai/mcp.json in place of its mcp.json, the package named "jevlin",
+# and without the Claude Code and Cursor manifests. The repository copy carries no auth block because
 # Anthropic's directory refuses one in another tool's server list; the portal
 # requires the OAuth endpoints in the ZIP.
 #
@@ -16,6 +16,13 @@ stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 cp -R "$plugin/." "$stage/"
 cp "$repo/tools/openai/mcp.json" "$stage/mcp.json"
+# On OpenAI's directory the package is named "jevlin". The repository keeps
+# jevlin-supersearch because the jevlin marketplace in jevlin-go already
+# holds a plugin named jevlin (the local CLI) and a package rename there
+# breaks every install. The portable manifest's name is on its own line.
+sed -i.bak 's/^  "name": "jevlin-supersearch",$/  "name": "jevlin",/' "$stage/plugin.json"
+rm -f "$stage/plugin.json.bak"
+grep -q '^  "name": "jevlin",$' "$stage/plugin.json" || { echo "package name rewrite failed" >&2; exit 1; }
 # The other tools' copies of the same server would count as extra servers at
 # the portal ("Plugin-level test_cases require exactly one MCP server"), and
 # the portal reads none of them.
