@@ -21,9 +21,12 @@ guide shows how. The plugin itself carries no key and no secret.
 ## Data
 
 Each search goes to `https://mcp.jevlin.ai/mcp` under your own connection. The server
-forwards it to the Jevlin search router and returns the router's answer; it keeps no
-query, no result and no credential of its own. Searches are billed to the project you
-chose at sign-in; see the [privacy policy](https://platform.jevlin.ai/privacy) and the
+forwards it to the Jevlin search router and returns the router's answer. The MCP server
+itself keeps no copy of your credential. Jevlin keeps the query, the results and the
+feedback you send for 30 days on a project that keeps content, which is the default, and
+only the engines asked, statuses, timings and cost on a project set to zero retention.
+Searches are billed to the project you chose at sign-in; see the
+[privacy policy](https://platform.jevlin.ai/privacy) and the
 [terms](https://platform.jevlin.ai/terms).
 
 ## What is where
