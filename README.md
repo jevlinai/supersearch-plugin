@@ -9,7 +9,7 @@
 **SuperSearch for coding agents.** One web search that asks several search engines at once and
 returns a single merged list, with every result naming the engines that found it.
 
-This repository holds the plugin for Claude Code, Codex, Cursor and Gemini CLI, and the MCP
+This repository holds the plugin for Claude Code, Codex, Cursor, Grok Build and Gemini CLI, and the MCP
 registry entry for the hosted Jevlin SuperSearch server at `https://mcp.jevlin.ai/mcp`. The server
 itself is hosted by Jevlin and is not in this repository: the plugin carries its address and a
 skill that tells your agent how to use it, and no key. Your client signs you in the first time
@@ -46,7 +46,7 @@ API key in a header.
 
 ## What is in this repository?
 
-- `plugins/jevlin-supersearch/`: the plugin, in the formats Claude Code, Codex and Cursor read. Its marketplace listing lives in `jevlin-go`.
+- `plugins/jevlin-supersearch/`: the plugin, in the formats Claude Code, Codex, Cursor and Grok Build read. Its marketplace listing lives in `jevlin-go`; the entry for xAI's catalog is `tools/grok/marketplace-entry.json`.
 - `gemini-extension.json`, `GEMINI.md`: the Gemini CLI extension
 - `server.json`: the MCP registry entry
 - `tools/manifests/`: tests that keep these files consistent (`go test ./tools/manifests/...`)
