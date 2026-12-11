@@ -45,6 +45,7 @@ limits and revocation stay per person.
 | [Cursor](#cursor) | Yes | Yes | `mcp.json` |
 | [Antigravity](#antigravity) | Yes | Yes | `mcp_config.json` |
 | [VS Code with GitHub Copilot](#vs-code-with-github-copilot) | Yes | Yes | `mcp-config.json` |
+| [Grok Build](#grok-build) | No | Yes | Its plugin marketplace |
 | [Gemini CLI](#gemini-cli) | Yes | Yes | `settings.json` |
 | [Windsurf (Devin Desktop)](#windsurf-devin-desktop) | Yes | Yes | `mcp_config.json` |
 | [Other clients](#other-clients) | Usually | Often | Varies |
@@ -57,7 +58,7 @@ client's own page.
 
 ## Install as a plugin
 
-Four clients can take the server as a plugin, `jevlin-supersearch`: the plugin carries the
+Five clients can take the server as a plugin, `jevlin-supersearch`: the plugin carries the
 address and a skill, and the client signs you in (Option 2). It holds no key. Its files are in
 this repository; the Claude Code and Codex listings are in the `jevlin` marketplace of
 [jevlin-go](https://github.com/jevlinai/jevlin-go), which also offers `jevlin`, the plugin
@@ -68,6 +69,9 @@ claude plugin marketplace add jevlinai/jevlin-go     # Claude Code: then /plugin
 codex plugin marketplace add jevlinai/jevlin-go      # Codex CLI: then /plugins, install jevlin-supersearch
 gemini extensions install https://github.com/jevlinai/supersearch-plugin   # Gemini CLI
 ```
+
+Grok Build: once the plugin is in xAI's catalog, browse plugins inside Grok Build and install
+`jevlin-supersearch`.
 
 Cursor: open this link:
 `cursor://anysphere.cursor-deeplink/mcp/install?name=jevlin&config=eyJ1cmwiOiJodHRwczovL21jcC5qZXZsaW4uYWkvbWNwIn0%3D`
@@ -711,6 +715,22 @@ A server set up to ask for its key this way is not passed on to Copilot's own ag
 sessions. Use the first file, or Option 2, for those.
 
 Source: [VS Code, MCP configuration reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)
+
+## Grok Build
+
+Grok Build, xAI's terminal agent, installs plugins from its marketplace, whose catalog is the
+public repository `xai-org/plugin-marketplace`. The plugin is listed there as
+`jevlin-supersearch`; the entry points at this repository's `plugins/jevlin-supersearch` folder.
+
+### Option 2
+
+Inside Grok Build, browse the plugin marketplace and install `jevlin-supersearch`. The
+plugin carries the server's address and the skill; Grok Build asks you to sign in with your
+Jevlin account the first time a tool is used. There is no key to store.
+
+Option 1 is not offered through the plugin, since a marketplace plugin holds no credential.
+
+Source: [xAI plugin marketplace](https://github.com/xai-org/plugin-marketplace)
 
 ## Gemini CLI
 
