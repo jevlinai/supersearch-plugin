@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- The OpenAI portal ZIP names the package `jevlin`; the repository and the other stores keep `jevlin-supersearch`.
 - The skill, GEMINI.md and the review test cases describe what `feedback` and `turn_end` report and when they are useful, instead of ordering a call before every answer, matching the server's own text.
 - The portable `mcp.json` names only the server's address, as Anthropic's directory
   requires; the OpenAI portal ZIP, built by `tools/openai/zip.sh`, carries the OAuth
