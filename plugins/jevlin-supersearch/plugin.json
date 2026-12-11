@@ -57,7 +57,7 @@
               "tools_triggered": [
                 "search"
               ],
-              "expected_behavior": "Calls search once, receives one merged list whose results name the engines that found them, summarises from the result excerpts and cites the pages. Calls feedback and turn_end before finishing."
+              "expected_behavior": "Calls search once, receives one merged list whose results name the engines that found them, summarises from the result excerpts and cites the pages. Once the answer is settled it may report the cited pages through feedback and the finished request through turn_end."
             },
             {
               "description": "Search then read a page",
@@ -92,7 +92,7 @@
                 "feedback",
                 "turn_end"
               ],
-              "expected_behavior": "Runs one or more searches reusing the session id the first result returned, compares three sources with links, then calls feedback with the cited pages and turn_end once."
+              "expected_behavior": "Runs one or more searches reusing the session id the first result returned, compares three sources with links, then reports the cited pages through feedback and the finished request through turn_end, each once."
             }
           ],
           "negative": [

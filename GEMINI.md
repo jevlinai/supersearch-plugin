@@ -16,12 +16,13 @@ itself asks of a model; follow them.
   every search it sends yours as `parent_session_id` and your turn id as `turn_id`, with
   no `session_id` on its first search and afterwards the one its own first result showed.
 
-## Before the final answer
+## Once the answer is settled
 
-1. Call `feedback` for each search you used: `result.cited` for pages you used,
-   `result.rejected` for pages you opened and discarded.
-2. Call `turn_end` once with that session id and turn id, also when the request was
-   interrupted or failed. Only the main agent does this, never a subagent.
+- `feedback` reports what you did with a search's results: `result.cited` for pages your
+  answer used, `result.rejected` for pages you opened and discarded. It is most useful
+  once you know which pages the answer relies on, and it improves later rankings.
+- `turn_end` reports how the request ended, completed, interrupted or failed, with the
+  same session id and turn id. It is meant for the main agent, not for a subagent.
 
 Both are free. When `turn_end` answers that it was not stored, that is an answer, not a
 fault; do not retry.
