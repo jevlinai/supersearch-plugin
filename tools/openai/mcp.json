@@ -10,9 +10,9 @@
             "type": "oauth",
             "authorizationUrl": "https://platform.jevlin.ai/connect/mcp",
             "tokenUrl": "https://platform.jevlin.ai/oauth/token",
+            "registrationUrl": "https://platform.jevlin.ai/oauth/register",
             "client": {
-              "mode": "dcr",
-              "registrationUrl": "https://platform.jevlin.ai/oauth/register"
+              "mode": "dcr"
             }
           }
         }

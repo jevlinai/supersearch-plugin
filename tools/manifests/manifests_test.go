@@ -312,7 +312,13 @@ func TestOpenAIOverlay(t *testing.T) {
 	if got := str(t, rel, oa, "auth.client.mode"); got != "dcr" {
 		t.Errorf("%s: auth.client.mode %q", rel, got)
 	}
-	for _, p := range []string{"auth.authorizationUrl", "auth.tokenUrl", "auth.client.registrationUrl"} {
+	// The portal's auth schema puts registrationUrl beside the endpoints and
+	// allows only mode inside client for dcr; a registrationUrl inside client
+	// made the server entry invalid, and the portal then counted no server.
+	if client, _ := at(t, rel, oa, "auth.client").(map[string]any); len(client) != 1 {
+		t.Errorf("%s: auth.client has keys %v; for dcr it holds only mode", rel, client)
+	}
+	for _, p := range []string{"auth.authorizationUrl", "auth.tokenUrl", "auth.registrationUrl"} {
 		if u := str(t, rel, oa, p); !strings.HasPrefix(u, "https://platform.jevlin.ai/") {
 			t.Errorf("%s: %s = %q; the authorization server is platform.jevlin.ai", rel, p, u)
 		}
