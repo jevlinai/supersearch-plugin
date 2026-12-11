@@ -64,7 +64,8 @@ Anthropic's directory scans the plugin folder and refuses any server list that d
 `oauth` or anything beyond a remote server's `type` and `url`; the OpenAI plugin portal
 requires the OAuth endpoints inside the ZIP it receives. So `plugins/jevlin-supersearch/mcp.json`
 stays plain, the OpenAI auth block lives in `tools/openai/mcp.json`, and `sh tools/openai/zip.sh`
-builds the portal ZIP with that file swapped in. Never add the auth block to the plugin
+builds the portal ZIP with that file swapped in and the Claude Code and Cursor manifests
+left out, since the portal counts every server file it finds as another server. Never add the auth block to the plugin
 folder; `TestPortableServerListIsPlain` enforces this. Clients that install from the
 repository discover the sign-in from the server's own metadata.
 

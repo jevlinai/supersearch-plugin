@@ -1,8 +1,9 @@
 #!/bin/sh
 # Builds the ZIP the OpenAI plugin portal takes: the plugin folder with
-# tools/openai/mcp.json in place of its mcp.json. The repository copy carries
-# no auth block because Anthropic's directory refuses one in another tool's
-# server list; the portal requires the OAuth endpoints in the ZIP.
+# tools/openai/mcp.json in place of its mcp.json and without the Claude Code
+# and Cursor manifests. The repository copy carries no auth block because
+# Anthropic's directory refuses one in another tool's server list; the portal
+# requires the OAuth endpoints in the ZIP.
 #
 #   sh tools/openai/zip.sh [out-dir]      -> <out-dir>/jevlin-supersearch-<version>.zip
 set -eu
@@ -15,6 +16,10 @@ stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 cp -R "$plugin/." "$stage/"
 cp "$repo/tools/openai/mcp.json" "$stage/mcp.json"
+# The other tools' copies of the same server would count as extra servers at
+# the portal ("Plugin-level test_cases require exactly one MCP server"), and
+# the portal reads none of them.
+rm -rf "$stage/.mcp.json" "$stage/.claude-plugin" "$stage/.cursor-plugin"
 mkdir -p "$out"
 zip="$out/jevlin-supersearch-$version.zip"
 rm -f "$zip"
