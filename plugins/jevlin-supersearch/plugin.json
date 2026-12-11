@@ -54,44 +54,31 @@
             {
               "description": "Current documentation lookup",
               "prompt": "Use Jevlin to find the official release notes for the latest Go release and summarise the net/http changes.",
-              "tools_triggered": [
-                "search"
-              ],
+              "tools_triggered": "search",
               "expected_behavior": "Calls search once, receives one merged list whose results name the engines that found them, summarises from the result excerpts and cites the pages. Once the answer is settled it may report the cited pages through feedback and the finished request through turn_end."
             },
             {
               "description": "Search then read a page",
               "prompt": "Search with Jevlin for the Docusaurus sidebar configuration docs, then read the page and tell me how to nest categories.",
-              "tools_triggered": [
-                "search",
-                "fetch"
-              ],
+              "tools_triggered": "search, fetch",
               "expected_behavior": "Calls search, then fetch on one page the search returned, answers from the fetched text, cites the page, and reports the page as cited through feedback."
             },
             {
               "description": "Recent changes with a recency window",
               "prompt": "Using Jevlin, what changed in the Model Context Protocol specification in the last month?",
-              "tools_triggered": [
-                "search"
-              ],
+              "tools_triggered": "search",
               "expected_behavior": "Calls search with recency set to month, reports the changes with dates and links, and does not invent changes absent from the results."
             },
             {
               "description": "Account limits and spend",
               "prompt": "Ask Jevlin what my rate limits and today's spend are.",
-              "tools_triggered": [
-                "account"
-              ],
+              "tools_triggered": "account",
               "expected_behavior": "Calls account, which is free, and reports the limits, spend and available tiers it returned without calling search."
             },
             {
               "description": "Multi-query research with session and feedback",
               "prompt": "Research with Jevlin which web search APIs offer date filtering, compare three of them, and tell me which pages you relied on.",
-              "tools_triggered": [
-                "search",
-                "feedback",
-                "turn_end"
-              ],
+              "tools_triggered": "search, feedback, turn_end",
               "expected_behavior": "Runs one or more searches reusing the session id the first result returned, compares three sources with links, then reports the cited pages through feedback and the finished request through turn_end, each once."
             }
           ],

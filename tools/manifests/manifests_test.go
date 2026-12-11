@@ -383,6 +383,16 @@ func TestOpenAIListingLimits(t *testing.T) {
 	if neg, _ := at(t, rel, oa, "review.test_cases.negative").([]any); len(neg) != 3 {
 		t.Errorf("%s: review.test_cases.negative has %d cases; the portal wants exactly 3", rel, len(neg))
 	}
+	// The portal's Codex overlay validator reads tools_triggered as one string
+	// ("search, fetch"), not a list; a list is refused at upload.
+	if pos, _ := at(t, rel, oa, "review.test_cases.positive").([]any); pos != nil {
+		for i, c := range pos {
+			m, _ := c.(map[string]any)
+			if _, ok := m["tools_triggered"].(string); !ok {
+				t.Errorf("%s: review.test_cases.positive[%d].tools_triggered must be a string", rel, i)
+			}
+		}
+	}
 	if rv, ok := at(t, rel, oa, "review").(map[string]any); ok {
 		if u, ok := rv["demo_recording_url"].(string); ok && !strings.HasPrefix(u, "https://") {
 			t.Errorf("%s: review.demo_recording_url %q is not https", rel, u)
