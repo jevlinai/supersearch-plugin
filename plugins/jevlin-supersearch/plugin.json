@@ -23,7 +23,7 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Jevlin SuperSearch",
+        "displayName": "Jevlin",
         "shortDescription": "Multi-engine web search",
         "developerName": "Jevlin",
         "websiteURL": "https://jevlin.ai",
