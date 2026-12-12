@@ -36,4 +36,5 @@ Searches are billed to the project you chose at sign-in; see the
   discovers the sign-in from the server itself.
 - `.claude-plugin/plugin.json`, `.mcp.json`: what Claude Code, claude.ai and Cowork read.
 - `.cursor-plugin/plugin.json`: Cursor's own manifest.
+- `.grok-plugin/plugin.json`: Grok Build's own manifest; it reads `.mcp.json` and `skills/` too.
 - The listing icon, a 400 by 400 PNG that the directories show next to the name.

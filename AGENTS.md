@@ -32,7 +32,7 @@ update. `main` is protected: change it only through a pull request with CI passi
 
 | What | Name |
 |---|---|
-| Plugin id (Claude Code, Codex, Cursor) | `jevlin-supersearch` |
+| Plugin id (Claude Code, Codex, Cursor, Grok Build) | `jevlin-supersearch` |
 | Title shown to users | Jevlin SuperSearch |
 | Skill | `search`, shown as `/jevlin-supersearch:search` |
 | Gemini CLI extension | `jevlin-supersearch` |

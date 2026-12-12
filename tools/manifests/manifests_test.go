@@ -27,6 +27,7 @@ var manifests = []string{
 	plugin + "/.claude-plugin/plugin.json",
 	plugin + "/.mcp.json",
 	plugin + "/.cursor-plugin/plugin.json",
+	plugin + "/.grok-plugin/plugin.json",
 	"gemini-extension.json",
 	"server.json",
 	"tools/openai/mcp.json",
@@ -94,6 +95,7 @@ func TestOneVersion(t *testing.T) {
 		plugin + "/plugin.json":                "version",
 		plugin + "/.claude-plugin/plugin.json": "version",
 		plugin + "/.cursor-plugin/plugin.json": "version",
+		plugin + "/.grok-plugin/plugin.json":   "version",
 		"gemini-extension.json":                "version",
 		"server.json":                          "version",
 	}
@@ -162,7 +164,7 @@ func TestNoCredentialInManifests(t *testing.T) {
 
 func TestNames(t *testing.T) {
 	portable := regexp.MustCompile(`^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$`)
-	for _, rel := range []string{plugin + "/plugin.json", plugin + "/.claude-plugin/plugin.json", plugin + "/.cursor-plugin/plugin.json", "gemini-extension.json"} {
+	for _, rel := range []string{plugin + "/plugin.json", plugin + "/.claude-plugin/plugin.json", plugin + "/.cursor-plugin/plugin.json", plugin + "/.grok-plugin/plugin.json", "gemini-extension.json"} {
 		got := str(t, rel, object(t, rel), "name")
 		if got != name || !portable.MatchString(got) || strings.Contains(got, "--") || strings.Contains(got, "..") {
 			t.Errorf("%s: name %q, want %q", rel, got, name)
@@ -405,4 +407,42 @@ func TestOpenAIListingLimits(t *testing.T) {
 		}
 	}
 	str(t, rel, oa, "publication.release_notes")
+}
+
+// TestGrokCatalogEntry: the entry for xai-org/plugin-marketplace points at
+// this repository and folder, pins a full commit, and keeps keywords and
+// domains brand-scoped, as that marketplace's CONTRIBUTING.md requires.
+func TestGrokCatalogEntry(t *testing.T) {
+	const rel = "tools/grok/marketplace-entry.json"
+	e := object(t, rel)
+	if got := str(t, rel, e, "name"); got != name {
+		t.Errorf("%s: name %q, want %q", rel, got, name)
+	}
+	if got := str(t, rel, e, "source.source"); got != "url" {
+		t.Errorf("%s: source.source %q", rel, got)
+	}
+	if got := str(t, rel, e, "source.url"); got != "https://github.com/jevlinai/supersearch-plugin.git" {
+		t.Errorf("%s: source.url %q", rel, got)
+	}
+	if got := str(t, rel, e, "source.path"); got != plugin {
+		t.Errorf("%s: source.path %q, want %q", rel, got, plugin)
+	}
+	if got := str(t, rel, e, "source.sha"); !regexp.MustCompile(`^[0-9a-f]{40}$`).MatchString(got) {
+		t.Errorf("%s: source.sha %q is not a full lowercase commit", rel, got)
+	}
+	for _, p := range []string{"keywords", "domains"} {
+		list, _ := at(t, rel, e, p).([]any)
+		if len(list) == 0 {
+			t.Errorf("%s: %s is empty", rel, p)
+		}
+		for _, v := range list {
+			if l := strings.ToLower(v.(string)); !strings.Contains(l, "jevlin") && !strings.Contains(l, "supersearch") {
+				t.Errorf("%s: %s %q is not brand-scoped", rel, p, v)
+			}
+		}
+	}
+	grok := object(t, plugin+"/.grok-plugin/plugin.json")
+	if got := str(t, plugin+"/.grok-plugin/plugin.json", grok, "logo"); got != "icon.png" {
+		t.Errorf(".grok-plugin/plugin.json: logo %q, want icon.png", got)
+	}
 }
