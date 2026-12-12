@@ -719,8 +719,9 @@ Source: [VS Code, MCP configuration reference](https://code.visualstudio.com/doc
 ## Grok Build
 
 Grok Build, xAI's terminal agent, installs plugins from its marketplace, whose catalog is the
-public repository `xai-org/plugin-marketplace`. The plugin is listed there as
-`jevlin-supersearch`; the entry points at this repository's `plugins/jevlin-supersearch` folder.
+public repository `xai-org/plugin-marketplace`. Once xAI accepts the entry, the plugin is
+listed there as `jevlin-supersearch`; the entry points at this repository's
+`plugins/jevlin-supersearch` folder.
 
 ### Option 2
 
