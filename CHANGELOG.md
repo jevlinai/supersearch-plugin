@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Cursor: `.cursor-plugin/marketplace.json` at the repository root, named `supersearch-plugin`, so Cursor's marketplace can read the plugin from its `plugins/` folder; the Cursor manifest names `icon.png` as its logo.
 - Grok Build: `.grok-plugin/plugin.json` beside the existing `.mcp.json` and skill, and `tools/grok/marketplace-entry.json`, the catalog entry for xAI's plugin marketplace.
 - In ChatGPT and Codex the plugin shows as "Jevlin"; the package name `jevlin-supersearch` and the other stores' titles do not change.
 - The OpenAI portal ZIP names the package `jevlin`; the repository and the other stores keep `jevlin-supersearch`.
