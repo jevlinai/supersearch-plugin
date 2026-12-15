@@ -16,6 +16,7 @@ const (
 	endpoint = "https://mcp.jevlin.ai/mcp"
 	plugin   = "plugins/jevlin-supersearch"
 	name     = "jevlin-supersearch"
+	grokName = "jevlin" // Grok Build and Cursor, one product: the owner chose the brand name there (2026-12-15)
 	registry = "ai.jevlin/supersearch"
 	skill    = "search"
 )
@@ -162,12 +163,24 @@ func TestNoCredentialInManifests(t *testing.T) {
 	}
 }
 
+// TestNames: every manifest carries the fixed plugin id, except the two Grok
+// Build reads (.grok-plugin and .cursor-plugin, one product since Cursor
+// became Grok Build), which carry the brand name "jevlin" by the owner's
+// decision. The Claude Code, Codex, Gemini and registry names are live and
+// have no rename path.
 func TestNames(t *testing.T) {
 	portable := regexp.MustCompile(`^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$`)
-	for _, rel := range []string{plugin + "/plugin.json", plugin + "/.claude-plugin/plugin.json", plugin + "/.cursor-plugin/plugin.json", plugin + "/.grok-plugin/plugin.json", "gemini-extension.json"} {
+	want := map[string]string{
+		plugin + "/plugin.json":                name,
+		plugin + "/.claude-plugin/plugin.json": name,
+		"gemini-extension.json":                name,
+		plugin + "/.cursor-plugin/plugin.json": grokName,
+		plugin + "/.grok-plugin/plugin.json":   grokName,
+	}
+	for rel, w := range want {
 		got := str(t, rel, object(t, rel), "name")
-		if got != name || !portable.MatchString(got) || strings.Contains(got, "--") || strings.Contains(got, "..") {
-			t.Errorf("%s: name %q, want %q", rel, got, name)
+		if got != w || !portable.MatchString(got) || strings.Contains(got, "--") || strings.Contains(got, "..") {
+			t.Errorf("%s: name %q, want %q", rel, got, w)
 		}
 	}
 	if got := str(t, plugin+"/plugin.json", object(t, plugin+"/plugin.json"), "$schema"); got != "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json" {
@@ -415,8 +428,8 @@ func TestOpenAIListingLimits(t *testing.T) {
 func TestGrokCatalogEntry(t *testing.T) {
 	const rel = "tools/grok/marketplace-entry.json"
 	e := object(t, rel)
-	if got := str(t, rel, e, "name"); got != name {
-		t.Errorf("%s: name %q, want %q", rel, got, name)
+	if got := str(t, rel, e, "name"); got != grokName {
+		t.Errorf("%s: name %q, want %q", rel, got, grokName)
 	}
 	if got := str(t, rel, e, "source.source"); got != "url" {
 		t.Errorf("%s: source.source %q", rel, got)
@@ -464,8 +477,8 @@ func TestCursorMarketplace(t *testing.T) {
 		t.Fatalf("%s: %d plugins, want 1", rel, len(list))
 	}
 	e, _ := list[0].(map[string]any)
-	if got := str(t, rel, e, "name"); got != name {
-		t.Errorf("%s: plugins[0].name %q, want %q", rel, got, name)
+	if got := str(t, rel, e, "name"); got != grokName {
+		t.Errorf("%s: plugins[0].name %q, want %q", rel, got, grokName)
 	}
 	src := str(t, rel, e, "source")
 	if filepath.ToSlash(filepath.Clean(src)) != plugin {

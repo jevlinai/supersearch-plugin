@@ -551,7 +551,7 @@ Source: [OpenCode, MCP servers](https://opencode.ai/docs/mcp-servers/)
 A file at `.cursor/mcp.json` in a project applies to that project only. Servers are listed
 and switched on and off under **Customize** in Cursor's sidebar.
 
-Cursor's plugin marketplace (cursor.com/marketplace) lists the plugin as `jevlin-supersearch`
+Cursor's plugin marketplace (cursor.com/marketplace) lists the plugin as `jevlin`
 once Cursor's review accepts it; installing it from there adds the server and the skill
 together, and Cursor asks you to sign in with your Jevlin account the first time a tool is
 used. The two options below work today, without the marketplace.
@@ -725,12 +725,12 @@ Source: [VS Code, MCP configuration reference](https://code.visualstudio.com/doc
 
 Grok Build, xAI's terminal agent, installs plugins from its marketplace, whose catalog is the
 public repository `xai-org/plugin-marketplace`. Once xAI accepts the entry, the plugin is
-listed there as `jevlin-supersearch`; the entry points at this repository's
+listed there as `jevlin`; the entry points at this repository's
 `plugins/jevlin-supersearch` folder.
 
 ### Option 2
 
-Inside Grok Build, browse the plugin marketplace and install `jevlin-supersearch`. The
+Inside Grok Build, browse the plugin marketplace and install `jevlin`. The
 plugin carries the server's address and the skill; Grok Build asks you to sign in with your
 Jevlin account the first time a tool is used. There is no key to store.
 
