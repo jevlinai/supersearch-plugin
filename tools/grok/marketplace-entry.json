@@ -1,5 +1,5 @@
 {
-  "name": "jevlin-supersearch",
+  "name": "jevlin",
   "description": "Jevlin SuperSearch: one web search that asks several search engines at once and returns a single merged, source-labelled list, plus fetch for page text. Hosted MCP server, nothing to install; sign in with a Jevlin account on first use.",
   "category": "development",
   "source": {

@@ -7,7 +7,7 @@
   },
   "plugins": [
     {
-      "name": "jevlin-supersearch",
+      "name": "jevlin",
       "source": "./plugins/jevlin-supersearch",
       "description": "One web search across several engines, merged and source-labelled, plus fetch. Hosted MCP server; sign in with your Jevlin account on first use."
     }
