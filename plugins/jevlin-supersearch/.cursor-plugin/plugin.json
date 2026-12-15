@@ -5,5 +5,6 @@
   "author": { "name": "Jevlin", "url": "https://jevlin.ai" },
   "homepage": "https://github.com/jevlinai/supersearch-plugin/blob/main/HOW_TO_INSTALL.md",
   "repository": "https://github.com/jevlinai/supersearch-plugin",
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "logo": "icon.png"
 }

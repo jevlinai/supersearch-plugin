@@ -446,3 +446,33 @@ func TestGrokCatalogEntry(t *testing.T) {
 		t.Errorf(".grok-plugin/plugin.json: logo %q, want icon.png", got)
 	}
 }
+
+// TestCursorMarketplace: Cursor's publish form takes a repository link and
+// reads a plugin outside the root only through .cursor-plugin/marketplace.json.
+// That catalog may never be called "jevlin" (see TestNoMarketplaceFiles), and
+// its one entry must point at the plugin folder, whose Cursor manifest names
+// the committed icon as its logo.
+func TestCursorMarketplace(t *testing.T) {
+	const rel = ".cursor-plugin/marketplace.json"
+	m := object(t, rel)
+	if got := str(t, rel, m, "name"); got != "supersearch-plugin" {
+		t.Errorf("%s: name %q, want supersearch-plugin", rel, got)
+	}
+	str(t, rel, m, "owner.name")
+	list, _ := at(t, rel, m, "plugins").([]any)
+	if len(list) != 1 {
+		t.Fatalf("%s: %d plugins, want 1", rel, len(list))
+	}
+	e, _ := list[0].(map[string]any)
+	if got := str(t, rel, e, "name"); got != name {
+		t.Errorf("%s: plugins[0].name %q, want %q", rel, got, name)
+	}
+	src := str(t, rel, e, "source")
+	if filepath.ToSlash(filepath.Clean(src)) != plugin {
+		t.Errorf("%s: plugins[0].source %q does not point at %s", rel, src, plugin)
+	}
+	cursor := object(t, plugin+"/.cursor-plugin/plugin.json")
+	if got := str(t, plugin+"/.cursor-plugin/plugin.json", cursor, "logo"); got != "icon.png" {
+		t.Errorf(".cursor-plugin/plugin.json: logo %q, want icon.png", got)
+	}
+}

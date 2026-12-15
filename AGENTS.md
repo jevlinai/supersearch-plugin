@@ -47,8 +47,11 @@ install. A rename is the owner's decision, never a side effect of another change
 
 Do not add `.claude-plugin/marketplace.json` or `.agents/plugins/marketplace.json`. The `jevlin`
 marketplace lives in `jevlinai/jevlin-go`, and a second catalog named `jevlin` collides with it on
-every user's machine. `TestNoMarketplaceFiles` enforces this. If a future marketplace needs a
-catalog in this repository, it gets a name that cannot collide, agreed with the owner first.
+every user's machine. `TestNoMarketplaceFiles` enforces this. The one catalog here is Cursor's
+`.cursor-plugin/marketplace.json`, named `supersearch-plugin` (not `jevlin`): Cursor's publish
+form takes a repository link and reads a plugin outside the root only through that file.
+`TestCursorMarketplace` keeps its name and its single entry fixed. Any other catalog needs a
+name that cannot collide, agreed with the owner first.
 
 ## Versions and releases
 

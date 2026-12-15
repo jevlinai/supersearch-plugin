@@ -551,6 +551,11 @@ Source: [OpenCode, MCP servers](https://opencode.ai/docs/mcp-servers/)
 A file at `.cursor/mcp.json` in a project applies to that project only. Servers are listed
 and switched on and off under **Customize** in Cursor's sidebar.
 
+Cursor's plugin marketplace (cursor.com/marketplace) lists the plugin as `jevlin-supersearch`
+once Cursor's review accepts it; installing it from there adds the server and the skill
+together, and Cursor asks you to sign in with your Jevlin account the first time a tool is
+used. The two options below work today, without the marketplace.
+
 ### Option 1
 
 ```json
