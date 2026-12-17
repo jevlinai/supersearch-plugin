@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- HOW_TO_INSTALL: a Perplexity section (import the plugin folder from GitHub, sign in through Connect) and the Grok Build plugin name in the plugin overview.
 - Grok Build and Cursor, one product since Cursor became Grok Build, list the plugin as `jevlin`: `.grok-plugin/plugin.json`, `.cursor-plugin/plugin.json`, the root Cursor catalog and `tools/grok/marketplace-entry.json`. Claude Code, Codex, Gemini CLI and the MCP registry keep `jevlin-supersearch`.
 - Cursor: `.cursor-plugin/marketplace.json` at the repository root, named `supersearch-plugin`, so Cursor's marketplace can read the plugin from its `plugins/` folder; the Cursor manifest names `icon.png` as its logo.
 - Grok Build: `.grok-plugin/plugin.json` beside the existing `.mcp.json` and skill, and `tools/grok/marketplace-entry.json`, the catalog entry for xAI's plugin marketplace.
