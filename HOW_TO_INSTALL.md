@@ -46,6 +46,7 @@ limits and revocation stay per person.
 | [Antigravity](#antigravity) | Yes | Yes | `mcp_config.json` |
 | [VS Code with GitHub Copilot](#vs-code-with-github-copilot) | Yes | Yes | `mcp-config.json` |
 | [Grok Build](#grok-build) | No | Yes | Its plugin marketplace |
+| [Perplexity](#perplexity) | No | Yes | Plugins, Add custom |
 | [Gemini CLI](#gemini-cli) | Yes | Yes | `settings.json` |
 | [Windsurf (Devin Desktop)](#windsurf-devin-desktop) | Yes | Yes | `mcp_config.json` |
 | [Other clients](#other-clients) | Usually | Often | Varies |
@@ -58,7 +59,8 @@ client's own page.
 
 ## Install as a plugin
 
-Five clients can take the server as a plugin, `jevlin-supersearch`: the plugin carries the
+Six clients can take the server as a plugin, `jevlin-supersearch` (`jevlin` on Grok Build): the
+plugin carries the
 address and a skill, and the client signs you in (Option 2). It holds no key. Its files are in
 this repository; the Claude Code and Codex listings are in the `jevlin` marketplace of
 [jevlin-go](https://github.com/jevlinai/jevlin-go), which also offers `jevlin`, the plugin
@@ -71,7 +73,10 @@ gemini extensions install https://github.com/jevlinai/supersearch-plugin   # Gem
 ```
 
 Grok Build: once the plugin is in xAI's catalog, browse plugins inside Grok Build and install
-`jevlin-supersearch`.
+`jevlin`.
+
+Perplexity: open **Plugins** in the sidebar, choose **Add custom**, then **Import from GitHub**,
+and paste `https://github.com/jevlinai/supersearch-plugin/tree/main/plugins/jevlin-supersearch`.
 
 Cursor: open this link:
 `cursor://anysphere.cursor-deeplink/mcp/install?name=jevlin&config=eyJ1cmwiOiJodHRwczovL21jcC5qZXZsaW4uYWkvbWNwIn0%3D`
@@ -737,6 +742,34 @@ Jevlin account the first time a tool is used. There is no key to store.
 Option 1 is not offered through the plugin, since a marketplace plugin holds no credential.
 
 Source: [xAI plugin marketplace](https://github.com/xai-org/plugin-marketplace)
+
+## Perplexity
+
+Perplexity takes a plugin from a public GitHub folder or a ZIP, on the web, the desktop apps
+and the mobile apps. Skills need a plan that includes Perplexity Computer; the connector alone
+does not. Perplexity's own Discover tab lists only plugins Perplexity publishes, so this one
+is added by hand, once per account or once per organization.
+
+### Option 2
+
+1. Open **Plugins** in the sidebar and choose **Add custom**.
+2. Choose **Import from GitHub** and paste
+   `https://github.com/jevlinai/supersearch-plugin/tree/main/plugins/jevlin-supersearch`.
+   Or upload a ZIP of that folder; the manifest `plugin.json` must sit at the archive's root.
+3. On the plugin page, press **Connect** next to the `jevlin` connector and sign in with your
+   Jevlin account. Perplexity finds the sign-in server from the MCP server's own metadata;
+   nothing else is typed.
+
+In an organization, members may add plugins only if an admin allows it, and an admin can
+install the plugin for everyone from **Organization settings**. A plugin that declares a
+connector the organization has not approved gets that connector skipped, so an admin adds
+`https://mcp.jevlin.ai/mcp` as an organization connector first.
+
+Option 1 is not offered: Perplexity skips plugin servers that carry fixed headers, and its
+custom connectors take a key only when added one by one under **Add MCP connector**, not
+through a plugin.
+
+Source: [Perplexity Help Center, Create or upload a custom plugin](https://www.perplexity.ai/help-center/en/articles/2026100802-create-or-upload-a-custom-plugin)
 
 ## Gemini CLI
 
